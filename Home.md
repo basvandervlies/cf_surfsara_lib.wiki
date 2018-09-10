@@ -1,1 +1,8 @@
-Welcome to the cf_surfsara_lib wiki!
+Here is some info howto write services bundles and the inline docs will be shown here.  All inline documentation will be converted to Markdown syntax.                                                                                           
+
+There will be some general docs:
+ * [Howto write a service bundle](Howto-write-a-service-bundle)
+
+
+Inline  service documentation
+ * [check_space ](check_space.md)
