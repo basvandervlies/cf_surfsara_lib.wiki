@@ -6,5 +6,6 @@ There will be some general docs:
 
 
 Inline  service documentation
- * [check_space](services/check_space.md)
- * [[check_space|services/check_space.md]]
+ * [check_space 1](check_space.md)
+ * [check_space 2](services/check_space.md)
+ * [[check_space 3|services/check_space.md]]
