@@ -6,4 +6,4 @@ There will be some general docs:
 
 
 Inline  service documentation
- * [check_space](./services/check_space)
+ * [check_space](services/check_space)
