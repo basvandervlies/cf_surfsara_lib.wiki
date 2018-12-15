@@ -1,6 +1,6 @@
 # How to write a service bundle
 
-Here are some guidelines to write service bundle, eg: [ntp.cf source](https://github.com/basvandervlies/cf_surfsara_lib/blob/master/services/ntp.cf). We use this as example to explain the library.
+Here are some guidelines to write service bundle, eg: [ntp.cf (https://github.com/basvandervlies/cf_surfsara_lib/blob/master/services/ntp.cf). We use this as example to explain the library.
 
 ## General rules
 
