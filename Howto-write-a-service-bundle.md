@@ -63,7 +63,7 @@ bundle common ntp {
             "packages"  data  => parsejson('
                     {
                         "install": {
-                            "ntp" : "",
+                            "ntp" : "",  
                             "ntpdate" : ""
                         }
                     }
@@ -100,8 +100,8 @@ the following bundles:
     "copy_files":  [
                 {
                     "dest": "$(ssh.config_dir)/shosts.equiv",
-                    "src": "cf_bundles_dir/ssh/lisa/shosts.equiv",
-                    "mode": "0644", "owner": "root", "group": "root"
+                    "source": "cf_bundles_dir/ssh/lisa/shosts.equiv",
+                    "mog": [ "0644", "root", "root" ]
                 }
     ]
 }
@@ -130,7 +130,7 @@ bundle agent ntp_install()
 }
 ```
 
-Notice the rule _The new package method is used_. This is available for a lot of operating systems. If it is not supported make an exception protected by an class statement. The `sara_service_packages` install the default package defined in the common bundle. This can be overriden in `def.cf/def.json`.
+Notice the rule _The new package method is used_. This is available for a lot of operating systems. If it is not supported make an exception protected by an class statement. The `sara_service_packages` install the default packages defined in the common bundle. This can be overridden in `def.cf/def.json`.
 
 ### ntp_surfsara_config
 
