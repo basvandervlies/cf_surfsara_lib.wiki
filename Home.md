@@ -4,6 +4,7 @@ will be converted to Markdown syntax.
 There will be some general docs:
  * [Howto write a service bundle](Howto-write-a-service-bundle)
 
+ * [check_space](services/check_space.cf)
 
 Inline  service documentation
  * [[check_space]]
