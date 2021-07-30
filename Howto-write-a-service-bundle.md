@@ -7,7 +7,7 @@ Here are some guidelines to write service bundle, eg: [ntp.cf](https://github.co
 Here are some general writing rules for SURFsara services:
  * Always define an `bundle common <service_name>`
  * Always define an `bundle agent <service_name>_autorun()` with meta tags:
-   * `"tags" slist => { "autorun", "template_<service_name>" };`
+   * `"tags" slist => { "service_<service_name>", "template_<service_name>" };`
  * Class names that are defined within the bundle must start with `<service_name>_`
  * Bundles must start with `<service_name>_`
  * Always start a bundle with the promises type if used:
@@ -82,7 +82,7 @@ This bundle **must** be present.
 bundle agent ntp_autorun()
 {
     meta:
-        "tags" slist => { "autorun", "template_ntp" };
+        "tags" slist => { "service_ntp", "template_ntp" };
 
     methods:
         any::
@@ -182,6 +182,6 @@ bundle agent ntp_daemons_check()
     methods:
         any::
             "" usebundle => ntp_daemons_restart(),
-                ifvarclass => canonify("$(ntp.daemon_name)_out_of_range");
+                if => canonify("$(ntp.daemon_name)_out_of_range");
 }
 ```
