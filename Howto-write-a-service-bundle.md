@@ -4,7 +4,7 @@ Here are some guidelines to write service bundle, eg: [ntp.cf](https://github.co
 
 ## General rules
 
-Here are some general writing rules for SURFsara services:
+Here are some general writing rules for SURF services:
  * Always define an `bundle common <service_name>`
  * Always define an `bundle agent <service_name>_autorun()` with meta tags:
    * `"tags" slist => { "service_<service_name>", "template_<service_name>" };`
@@ -86,35 +86,34 @@ bundle agent ntp_autorun()
 
     methods:
         any::
-            "" usebundle => sara_data_autorun("ntp");
             "" usebundle => ntp_install();
             "" usebundle => ntp_surfsara_config();
             "" usebundle => ntp_daemons_check();
 ```
-`sara_data_autorun` method will copy all mustache/json files and merge the json files + set bundle classes.
+
 Usually you want to install, config and check the daemons if they are defined. Most of the services work this way, there are exceptions and you may write as many bundles that you need to full fill the task. There must be a **autorun** bundle and no parameters are allowed. If an service needs a data directory to copy from it can use
 the following bundles:
- * sara_service_copy_file
+ * scl_service_copy_file
 ```json
 "ssh": {
     "copy_files":  [
                 {
                     "dest": "$(ssh.config_dir)/shosts.equiv",
-                    "source": "cf_bundles_dir/ssh/lisa/shosts.equiv",
+                    "source": "data/ssh/lisa/shosts.equiv",
                     "mog": [ "0644", "root", "root" ]
                 }
     ]
 }
 ```
- * sara_service_copy_dirs
+ * scl_service_copy_dirs
 ```json
     "copy_dirs":  [
         {
-            "dest": "$(sara_data.node_exporter[dir])",
+            "dest": "$(scl.node_exporter[dir])",
             "exclude_dirs": [ ".git", ".svn" ],
             "purge": "true",
             "run_bundle": "node_exporter_restart",
-            "source": "cf_bundles_dir/prometheus_exporters/node_exporter-0.15.2"
+            "source": "data/prometheus_exporters/node_exporter-0.15.2"
         }
     ]
 ```
@@ -126,11 +125,11 @@ Here the general rule of package installation will be shown:
 bundle agent ntp_install()
 {
     methods:
-        "" usebundle => sara_service_packages("ntp", "@(ntp.packages)");
+        "" usebundle => scl_service_packages("ntp", "@(ntp.packages)");
 }
 ```
 
-Notice the rule _The new package method is used_. This is available for a lot of operating systems. If it is not supported make an exception protected by an class statement. The `sara_service_packages` install the default packages defined in the common bundle. This can be overridden in `def.cf/def.json`.
+Notice the rule _The new package method is used_. This is available for a lot of operating systems. If it is not supported make an exception protected by an class statement. The `scl_service_packages` install the default packages defined in the common bundle. This can be overridden in `def.cf/def.json`.
 
 ### ntp_surfsara_config
 
@@ -139,8 +138,8 @@ Here the configuration files will be generated and checked if they are up to dat
 bundle agent ntp_surfsara_config()
 {
     vars:
-        "ntp_default_file_class" string => canonify("sara$(ntp.ntp_default)");
-        "ntp_config_file_class" string => canonify("sara$(ntp.config_file)");
+        "ntp_default_file_class" string => canonify("scl$(ntp.ntp_default)");
+        "ntp_config_file_class" string => canonify("scl$(ntp.config_file)");
 
     classes:
         "NTP_RESTART" or => {
@@ -159,7 +158,7 @@ bundle agent ntp_surfsara_config()
 
     methods:
         any::
-            "" usebundle => sara_mustache_autorun("ntp");
+            "" usebundle => scl_mustache_autorun("ntp");
 
         NTP_RESTART::
             "" usebundle => ntp_daemons_restart();
@@ -177,7 +176,7 @@ bundle agent ntp_daemons_check()
             "$(ntp.daemon_name)"
                 comment         => "Check if ntpd is running",
                 process_count   => check_range("$(ntp.daemon_name)", "1", "1"),
-                process_select  => sara_select_parent_process("1");
+                process_select  => scl_select_parent_process("1");
 
     methods:
         any::
