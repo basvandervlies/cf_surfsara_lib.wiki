@@ -87,7 +87,7 @@ bundle agent ntp_autorun()
     methods:
         any::
             "" usebundle => ntp_install();
-            "" usebundle => ntp_surfsara_config();
+            "" usebundle => ntp_config();
             "" usebundle => ntp_daemons_check();
 ```
 
@@ -131,21 +131,17 @@ bundle agent ntp_install()
 
 Notice the rule _The new package method is used_. This is available for a lot of operating systems. If it is not supported make an exception protected by an class statement. The `scl_service_packages` install the default packages defined in the common bundle. This can be overridden in `def.cf/def.json`.
 
-### ntp_surfsara_config
+### ntp_config
 
 Here the configuration files will be generated and checked if they are up to date and have the right mode. If a configuration file has been changed we can define an action as to restart the daemon.
 ```
-bundle agent ntp_surfsara_config()
+bundle agent ntp_config()
 {
-    vars:
-        "ntp_default_file_class" string => canonify("scl$(ntp.ntp_default)");
-        "ntp_config_file_class" string => canonify("scl$(ntp.config_file)");
-
     classes:
         "NTP_RESTART" or => {
-            "$(ntp_default_file_class)",
-            "$(ntp_config_file_class)",
-        };
+            canonify("scl$(ntp.ntp_default)"),
+            canonify("scl$(ntp.config_file)")
+         };
 
     files:
         any::
